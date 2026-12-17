@@ -1,6 +1,6 @@
 const CSV = {
-    grievances: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/Grievances.csv?t=${Date.now()}`,
-    goodPractices: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/GoodPractices.csv?t=${Date.now()}`
+    grievances: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/Grievances_RajarhatW.csv?t=${Date.now()}`,
+    goodPractices: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/GoodPractices_RajarhatW.csv?t=${Date.now()}`
 };
 const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgM35eqFYvWPTcSoUaJodu-EgVYS3iWYc7-QI0ZSX8ifxCet4LQslWGnO00xRe8isN5w/exec';
 const f = document.getElementById('f');
@@ -41,7 +41,7 @@ function initHeroGallery() {
     let allImages = [];
     const lines = txt.split('\n').filter(l => l.trim());
     
-    for (let i = 56; i < lines.length; i++) {
+    for (let i = 89; i < lines.length; i++) {
         const cols = lines[i].split(',');
         if (cols.length < 8) continue;
         [5, 6, 7].forEach(idx => {
@@ -134,7 +134,7 @@ function calculateStats() {
     const grTxt = cache['grievances'];
     if (grTxt) {
         const lines = grTxt.split('\n').filter(l => l.trim());
-        for (let i = 56; i < lines.length; i++) {
+        for (let i = 89; i < lines.length; i++) {
             const cols = lines[i].split(',');
             if (cols.length > 3 && cols[3]) {
                 grTotal++;
@@ -152,7 +152,7 @@ function calculateStats() {
     
     if (gpTxt) {
         const lines = gpTxt.split('\n').filter(l => l.trim());
-        for (let i = 56; i < lines.length; i++) {
+        for (let i = 89; i < lines.length; i++) {
             const cols = lines[i].split(',');
             if (cols.length > 3 && cols[3]) {
                 gpTotal++;
@@ -377,7 +377,7 @@ function populateGlimpses() {
     if (!txt) return;
     const lines = txt.split('\n').filter(l => l.trim());
     let allImages = [];
-    for (let i = 56; i < lines.length; i++) {
+    for (let i = 89; i < lines.length; i++) {
         const cols = lines[i].split(',');
         if (cols.length < 8) continue;        
         const col1 = cols[1]?.trim() || '';
@@ -701,7 +701,7 @@ async function build(type) {
                 const col0Val = getCol0Value(lines, this.value);
                 document.getElementById('col0_value').value = col0Val;
                 document.getElementById('field_col_0').value = col0Val;
-                const generatedId = `${type === 'grievances' ? 'GR' : 'GP'}${col0Val.slice(-4)}${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,'')}${(lines.length>56?lines.length-56:0)+1}`;
+                const generatedId = `${type === 'grievances' ? 'GR' : 'GP'}${col0Val.slice(-4)}${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,'')}${(lines.length>89?lines.length-89:0)+1}`;
                 document.getElementById('field_col_3').value = generatedId;
             }
         });
@@ -966,7 +966,7 @@ f.addEventListener('submit', async function(e) {
             let txt = cache[formType];
             if (!txt) { const res = await fetch(CSV[formType]); txt = await res.text(); cache[formType] = txt; }
             const lines = txt.split('\n').filter(l => l.trim());
-            generatedId = `${formType === 'grievances' ? 'GR' : 'GP'}${col0Val.slice(-4)}${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,'')}${(lines.length > 56 ? lines.length - 56 : 0) + 1}`;
+            generatedId = `${formType === 'grievances' ? 'GR' : 'GP'}${col0Val.slice(-4)}${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,'')}${(lines.length > 89 ? lines.length - 89 : 0) + 1}`;
             document.getElementById('field_col_3').value = generatedId;
         }
         
@@ -1034,7 +1034,7 @@ document.getElementById('search-btn').addEventListener('click', async function()
     }
 
     const lines = txt.split('\n').filter(l => l.trim());
-    if (lines.length <= 56) { 
+    if (lines.length <= 89) { 
         resultsDiv.innerHTML = '<p class="no-results-msg">No grievances has been recorded from this School</p>';
         return;
     }
@@ -1042,7 +1042,7 @@ document.getElementById('search-btn').addEventListener('click', async function()
     const displayIndices = [1, 2, 4, 10, 12, 14, 17]; 
     let matchedRows = [];
 
-    for (let i = 56; i < lines.length; i++) {
+    for (let i = 89; i < lines.length; i++) {
         const cols = lines[i].split(',');
         const col0 = (cols[0] || '').trim().toLowerCase();
         const col3 = (cols[3] || '').trim().toLowerCase();
@@ -1175,7 +1175,7 @@ document.getElementById('edit-form').addEventListener('submit', async function(e
     const cachedLines = cachedTxt.split('\n');
     let expectedUdise = '';
     let schoolName = '';
-    for (let i = 56; i < cachedLines.length; i++) {
+    for (let i = 89; i < cachedLines.length; i++) {
         const rowCols = cachedLines[i].split(',');
         if (rowCols[3]?.trim() === rowId) {
             expectedUdise = (rowCols[0] || '').trim();
@@ -1215,7 +1215,7 @@ document.getElementById('edit-form').addEventListener('submit', async function(e
     try {
         let lines = cache['grievances'].split('\n');
         let rowIndex = -1;
-        for (let i = 56; i < lines.length; i++) {
+        for (let i = 89; i < lines.length; i++) {
             if (lines[i].split(',')[3]?.trim() === rowId) { rowIndex = i; break; }
         }
         if (rowIndex === -1) throw new Error("Record not found locally.");        

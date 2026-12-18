@@ -556,7 +556,7 @@ async function build(type) {
     if (lines.length === 0) { fields.innerHTML = '<p>No data available</p>'; return; }
     const headers = lines[0].split(',').map(h => h.trim());
     const config = COL_CONFIG[type] || headers.map((_, i) => [i, 'text']);
-    const col1Values = [...new Set(lines.slice(1,57).map(l => l.split(',')[1]?.trim()).filter(Boolean))].sort();
+    const col1Values = [...new Set(lines.slice(1,89).map(l => l.split(',')[1]?.trim()).filter(Boolean))].sort();
     let html = '';
     for (const [idx, fieldType, opts] of config) {
         if (fieldType === 'skip') continue;
@@ -786,7 +786,7 @@ async function updateGist(formType, fileLinks) {
         const targetFile = formType === 'grievances' ? 'Grievances.csv' : 'GoodPractices.csv';
         if (!gistData.files[targetFile]) throw new Error(`${targetFile} not found in gist`);
         let lines = gistData.files[targetFile].content.split('\n');
-        const startRow = 57;
+        const startRow = 89;
         let rowIndex = -1;
         const col3Value = document.getElementById('field_col_3')?.value;
         if (col3Value) {

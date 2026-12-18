@@ -2,7 +2,7 @@ const CSV = {
     grievances: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/Grievances_RajarhatW.csv?t=${Date.now()}`,
     goodPractices: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/GoodPractices_RajarhatW.csv?t=${Date.now()}`
 };
-const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbycviCKfcidY7HWXsjjpGB3baVkdXbIBAvHhc4n7g74Uzdq0_5Z97Cumy_sUwWWkM-5UA/exec';
+const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPrqEabVmX_5wm149So2ensjGNpKUd5gCSRH5SLt8WOqR-59lWrFsiHiLaXH6oDXLpZw/exec';
 const f = document.getElementById('f');
 f.addEventListener('input', function(e) {
     if ((e.target.tagName === 'INPUT' && e.target.type === 'text') || e.target.tagName === 'TEXTAREA') {

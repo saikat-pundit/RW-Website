@@ -783,7 +783,7 @@ async function updateGist(formType, fileLinks) {
         });
         if (!gistResponse.ok) throw new Error('Failed to fetch gist');
         const gistData = await gistResponse.json();
-        const targetFile = formType === 'grievances' ? 'Grievances.csv' : 'GoodPractices.csv';
+        const targetFile = formType === 'grievances' ? 'Grievances_RajarhatW.csv' : 'GoodPractices_RajarhatW.csv';
         if (!gistData.files[targetFile]) throw new Error(`${targetFile} not found in gist`);
         let lines = gistData.files[targetFile].content.split('\n');
         const startRow = 89;

@@ -97,8 +97,8 @@ function initHeroGallery() {
 async function preloadCSVs() {
         const timestamp = new Date().getTime();
         const FRESH_CSV = {
-            grievances: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/Grievances.csv?t=${timestamp}`,
-            goodPractices: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/GoodPractices.csv?t=${timestamp}`
+            grievances: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/Grievances_RajarhatW.csv?t=${timestamp}`,
+            goodPractices: `https://gist.githubusercontent.com/saikat-pundit/8d3eda26f337ec08ea54c8e41f936b96/raw/GoodPractices_RajarhatW.csv?t=${timestamp}`
         };
         for (const [key, url] of Object.entries(FRESH_CSV)) {
             try { const res = await fetch(url, {cache: "no-store"}); cache[key] = await res.text(); } 
